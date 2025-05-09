@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Run Embed Server",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/embed_server.py",
+        "console": "integratedTerminal",
+        "env": {
+          "PYTHONUNBUFFERED": "1"
+        },
+        "args": [],
+        "justMyCode": true
+      }
+    ]
+  }
+  

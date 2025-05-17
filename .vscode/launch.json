@@ -1,18 +1,19 @@
 {
-    "version": "0.2.0",
-    "configurations": [
-      {
-        "name": "Run Embed Server",
-        "type": "python",
-        "request": "launch",
-        "program": "${workspaceFolder}/embed_server.py",
-        "console": "integratedTerminal",
-        "env": {
-          "PYTHONUNBUFFERED": "1"
-        },
-        "args": [],
-        "justMyCode": true
-      }
-    ]
-  }
-  
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run FastAPI App",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "embed_server.main:app",
+        "--reload",
+        "--port", "8001",
+        "--log-level", "info"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}

@@ -3,6 +3,7 @@ from fastapi.requests import Request
 from fastapi.responses import JSONResponse
 from fastapi.encoders import jsonable_encoder
 from fastapi import Query
+from fastapi.middleware.cors import CORSMiddleware
 from typing import List, Optional
 from embed_server.schemas import AddDocumentsRequest
 from pydantic import BaseModel
@@ -36,6 +37,7 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
+
 # Models
 class TextInput(BaseModel):
     text: str
@@ -51,6 +53,14 @@ class EmbedRequest(BaseModel):
 app = FastAPI()
 model = SentenceTransformer("all-MiniLM-L6-v2")
 tokenizer = AutoTokenizer.from_pretrained("sentence-transformers/all-MiniLM-L6-v2")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 # Initialize ChromaDB client and collection
 client = chromadb.PersistentClient(path="chroma_store")
@@ -122,7 +132,7 @@ async def add_documents(payload: AddDocumentsRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.get("/debug/chroma")
+@app.get("  ")
 def debug_chroma():
     results = collection.get()
     return {

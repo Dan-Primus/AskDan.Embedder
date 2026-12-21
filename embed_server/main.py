@@ -181,7 +181,7 @@ def get_chunks(
                 "id": ids[i],
                 "text": doc_text,
                 "metadata": metadata,
-                "embedding_size": len(embeddings[i]) if embeddings else 0
+                "embedding_size": len(embeddings[i]) if embeddings is not None else 0
             })
 
     total = len(filtered)
